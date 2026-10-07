@@ -290,7 +290,7 @@ ol, ul { list-style: none; }
   .hero__title { display: block; font-size: var(--F); }
   .hero__title .vh + .line { font-size: inherit; }
   .hero__cta { display: grid; }
-  .hero__copy { margin-top: auto; padding-top: 20px; max-width: 37rem; }
+  .hero__copy { margin-top: auto; padding-top: 20px; max-width: min(37rem, calc(100vw - var(--pad) - min(52vw, 86svh) - 1vw)); } /* stays clear of the plate */
   .hero__lede { font-size: clamp(1.05rem, 1.3vw, 1.35rem); max-width: none; }
   .hero__visual { position: absolute; order: 0; right: clamp(-90px, -4vw, -20px); top: 54%; width: min(52vw, 86svh); margin: 0; padding: 0; translate: var(--px, 0px) calc(-50% + var(--py, 0px)); }
   .wing--1 { left: -7%; top: 3%; width: 16%; }
