@@ -32,31 +32,65 @@
      menu
      --------------------------------------------------------- */
   const tabsEl = $('.tabs');
+  const tabsWrap = $('.tabs-wrap');
   const panelsEl = $('#menuPanels');
   const pill = $('.tabs__pill');
+  const ALLERGENS = window.CM.allergens;
+
+  const algHTML = list => (list && list.length
+    ? `<span class="alg" role="img" aria-label="Contains ${list.map(a => ALLERGENS[a].toLowerCase()).join(', ')}">${list.map(a => `<span class="alg__i alg__i--${a}">${ALLERGENS[a]}</span>`).join('')}</span>`
+    : '');
+  const price = (v, from) => `${from ? '<small>from</small> ' : ''}<sup>$</sup>${money(v)}`;
+
+  // Wings / Tenders / Half are the same price in every tier, so sizes that share a price share a cell
+  const sizesHTML = sizes => {
+    const cells = [];
+    Object.entries(sizes).forEach(([label, v]) => {
+      const last = cells[cells.length - 1];
+      if (last && last.v === v) last.labels.push(label);
+      else cells.push({ v, labels: [label] });
+    });
+    return `<dl class="tier__prices">${cells.map(c => `<div><dt>${c.labels.join(' · ')}</dt><dd>${price(c.v)}</dd></div>`).join('')}</dl>`;
+  };
+
+  const marks = it => `${it.star ? '<span class="chip chip--star">Our pick</span>' : ''}${it.pop ? '<span class="chip chip--pop">Popular</span>' : ''}${it.tag ? `<span class="chip">${it.tag}</span>` : ''}`;
+  const krHTML = it => (it.kr ? `<span class="kr" lang="ko">${it.kr}</span>` : '');
+  const metaHTML = it => (it.heat || (it.allergens && it.allergens.length) ? `<div class="dish__meta">${it.heat ? heatHTML(it.heat) : ''}${algHTML(it.allergens)}</div>` : '');
+
+  const dishHTML = (it, i) => `
+    <article class="dish${it.img ? '' : ' dish--plain'}" style="--i:${i}">
+      ${it.img ? `<div class="dish__img"><img src="assets/menu/dishes/${it.img}.webp" alt="" loading="lazy" decoding="async"></div>` : ''}
+      <div class="dish__body">
+        ${marks(it) ? `<div class="dish__marks">${marks(it)}</div>` : ''}
+        <h4 class="dish__name">${it.name}${krHTML(it)}</h4>
+        ${it.desc ? `<p>${it.desc}</p>` : ''}
+        ${metaHTML(it)}
+      </div>
+      ${it.price != null ? `<span class="dish__price">${price(it.price, it.from)}</span>` : ''}
+    </article>`;
+
+  const rowHTML = (it, i) => `
+    <div class="mrow${it.img ? ' mrow--img' : ''}" style="--i:${i}">
+      ${it.img ? `<img class="mrow__img" src="assets/menu/dishes/${it.img}.webp" alt="" loading="lazy" decoding="async">` : ''}
+      <div class="mrow__body">
+        <h4>${it.name}${krHTML(it)}${it.heat ? heatHTML(it.heat) : ''}${algHTML(it.allergens)}</h4>
+        ${it.desc ? `<p>${it.desc}</p>` : ''}
+      </div>
+      ${it.price != null ? `<span class="mrow__price">${price(it.price, it.from)}</span>` : ''}
+    </div>`;
+
+  const chipsHTML = chips => `<ul class="opts">${chips.map((c, i) => `<li class="opt" style="--i:${i}"><span class="opt__name">${c.name}</span>${c.heat ? heatHTML(c.heat) : ''}${algHTML(c.allergens)}</li>`).join('')}</ul>`;
 
   const groupHTML = g => {
-    let i = 0;
-    const title = `<p class="mgroup__title mono">${g.title}${g.flat ? ` <b>— $${money(g.flat)} each</b>` : ''}</p>`;
-    if (g.sizes) {
-      const entries = Object.entries(g.sizes);
-      const items = g.items.map(it => `
-        <div class="mitem" style="--i:${i++}">
-          <h4>${it.name}${it.star ? '<span class="chip chip--star">Start here</span>' : ''}${it.pop ? '<span class="chip chip--pop">Popular</span>' : ''}</h4>
-          ${it.desc ? `<p>${it.desc}</p>` : ''}
-          ${it.heat ? heatHTML(it.heat) : ''}
-        </div>`).join('');
-      const sizes = entries.map(([k, v], n) => `<div class="${n === entries.length - 1 ? 'msizes__whole' : ''}"><span>${k}</span><b><sup>$</sup>${money(v)}</b></div>`).join('');
-      return `<div class="mgroup mgroup--sized">${title}<div class="mitems">${items}</div>
-        <div class="msizes" style="--i:${i}">${sizes}${g.note ? `<p class="msizes__note mono">${g.note}</p>` : ''}</div></div>`;
-    }
-    const rows = g.list.map(it => `
-      <div class="mrow" style="--i:${i++}">
-        <h4>${it.name}${it.kr ? `<span class="kr" lang="ko">${it.kr}</span>` : ''}${it.tag ? `<span class="chip chip--pop">${it.tag}</span>` : ''}${it.heat ? heatHTML(it.heat) : ''}</h4>
-        ${it.price != null ? `<span class="mrow__price">${it.from ? '<small>from</small> ' : ''}<sup>$</sup>${money(it.price)}</span>` : '<span></span>'}
-        ${it.desc ? `<p>${it.desc}</p>` : ''}
-      </div>`).join('');
-    return `<div class="mgroup">${title}<div class="mlist">${rows}</div>${g.foot ? `<p class="mgroup__foot mono">${g.foot}</p>` : ''}</div>`;
+    const head = `<header class="tier__bar${g.sizes ? '' : ' tier__bar--plain'}">
+        <h3 class="tier__title">${g.title}${g.flat ? ` <span class="tier__each">${price(g.flat)} each</span>` : ''}${algHTML(g.allergens)}</h3>
+        ${g.sizes ? sizesHTML(g.sizes) : ''}
+      </header>`;
+    let body = '';
+    if (g.items) body += `<div class="dishes${g.items.length === 1 ? ' dishes--solo' : ''}">${g.items.map(dishHTML).join('')}</div>`;
+    if (g.chips) body += chipsHTML(g.chips);
+    if (g.list) body += `<div class="mlist">${g.list.map(rowHTML).join('')}</div>`;
+    return `<section class="tier${g.list ? ' tier--list' : ''}">${head}${body}${g.note ? `<p class="tier__note mono">${g.note}</p>` : ''}</section>`;
   };
 
   const tabs = MENU.map((sec, n) => {
@@ -70,11 +104,11 @@
     tabsEl.appendChild(b);
 
     const p = d.createElement('div');
-    p.className = 'mpanel';
+    p.className = `mpanel mpanel--${sec.id}`;
     p.id = `panel-${sec.id}`;
     p.setAttribute('role', 'tabpanel');
     p.setAttribute('aria-labelledby', b.id);
-    p.innerHTML = `<span class="mpanel__kr kr" lang="ko" aria-hidden="true">${sec.kr}</span>${sec.groups.map(groupHTML).join('')}`;
+    p.innerHTML = `<p class="mpanel__head"><span class="mpanel__name">${sec.label}</span><span class="mpanel__kr kr" lang="ko" aria-hidden="true">${sec.kr}</span></p>${sec.groups.map(groupHTML).join('')}`;
     panelsEl.appendChild(p);
 
     b.addEventListener('click', () => selectTab(n, true));
@@ -87,7 +121,7 @@
     if (!t) return;
     pill.style.width = `${t.b.offsetWidth}px`;
     pill.style.height = `${t.b.offsetHeight}px`;
-    pill.style.transform = `translate(${t.b.offsetLeft}px, ${t.b.offsetTop - 6}px)`;
+    pill.style.transform = `translate(${t.b.offsetLeft}px, ${t.b.offsetTop}px)`;
   }
   function selectTab(n, user) {
     if (n === activeTab) return;
@@ -99,10 +133,15 @@
       t.p.classList.toggle('is-active', on);
     });
     movePill();
-    if (user && tabsEl.scrollWidth > tabsEl.clientWidth) {
+    if (!user) return;
+    if (tabsEl.scrollWidth > tabsEl.clientWidth) {
       const b = tabs[n].b;
       tabsEl.scrollTo({ left: b.offsetLeft - (tabsEl.clientWidth - b.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
     }
+    // if the tab bar is stuck mid-panel, bring the start of the new section up under it
+    const top = panelsEl.getBoundingClientRect().top;
+    const bar = tabsWrap.getBoundingClientRect().bottom;
+    if (top < bar - 4) scrollTo({ top: scrollY + top - bar - 12, behavior: reduce ? 'auto' : 'smooth' });
   }
   tabsEl.addEventListener('keydown', e => {
     const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -113,6 +152,14 @@
     tabs[n].b.focus();
   });
   selectTab(0);
+
+  // the tab bar gets a backing once it sticks
+  const sentinel = $('.tabs-sentinel');
+  if (sentinel) {
+    new IntersectionObserver(([e]) => {
+      tabsWrap.classList.toggle('is-stuck', !e.isIntersecting && e.boundingClientRect.top < 200);
+    }, { rootMargin: '-120px 0px 0px 0px' }).observe(sentinel);
+  }
 
   /* ---------------------------------------------------------
      hours + open/closed status (always in Cincinnati time)
@@ -181,6 +228,23 @@
     sheet.classList.remove('is-open');
     setTimeout(() => sheet.close(), reduce ? 0 : 420);
   }
+  // printed menu viewer
+  const pmenu = $('#printMenu');
+  function closePmenu() {
+    if (!pmenu.open) return;
+    pmenu.classList.remove('is-open');
+    setTimeout(() => pmenu.close(), reduce ? 0 : 320);
+  }
+  d.addEventListener('click', e => {
+    if (!e.target.closest('[data-print-menu]')) return;
+    if (typeof pmenu.showModal !== 'function') { open('assets/menu/page-1.webp', '_blank', 'noopener'); return; }
+    pmenu.showModal();
+    pmenu.scrollTop = 0;
+    requestAnimationFrame(() => requestAnimationFrame(() => pmenu.classList.add('is-open')));
+  });
+  pmenu.addEventListener('cancel', e => { e.preventDefault(); closePmenu(); });
+  pmenu.addEventListener('click', e => { if (e.target === pmenu || e.target.classList.contains('pmenu__pages') || e.target.closest('[data-close]')) closePmenu(); });
+
   sheet.addEventListener('cancel', e => { e.preventDefault(); closeSheet(); });
   sheet.addEventListener('click', e => { if (e.target === sheet || e.target.closest('[data-close]')) closeSheet(); });
   d.addEventListener('click', e => {
@@ -245,7 +309,7 @@
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     drawer.setAttribute('aria-hidden', !open);
     d.body.style.overflow = open ? 'hidden' : '';
-    if (open) nav.classList.remove('is-hidden');
+    if (open) { nav.classList.remove('is-hidden'); html.classList.remove('nav-gone'); }
   }
   function closeDrawer() { if (html.classList.contains('nav-open')) setDrawer(false); }
   burger.addEventListener('click', () => setDrawer(!html.classList.contains('nav-open')));
@@ -318,8 +382,6 @@
   const plateRing = $('.plate__ring');
   const heroVisual = $('.hero__visual');
   const dock = $('#dock');
-  const frame = $('.feature__frame');
-  const frameImg = $('[data-par-img]');
   const lineup = $('.lineup');
   const lineHead = $('.lineup__head');
   const lineView = $('.lineup__viewport');
@@ -331,13 +393,12 @@
 
   const pars = $$('[data-par]').map(el => ({ el, k: parseFloat(el.dataset.par), inHero: !!el.closest('.hero'), mid: 0, ty: 0 }));
   let vh = innerHeight, vw = innerWidth;
-  let heroOn = true, frameOn = false, stretchOn = false, lineOn = false;
+  let heroOn = true, stretchOn = false, lineOn = false;
   let pinned = false, travel = 0, lineTop = 0, lineX = 0;
   let sH = 0, rowBase = 0;
   let heroH = 0;
 
   watch(hero, v => { heroOn = v; });
-  watch(frame, v => { frameOn = v; });
   watch(stretch, v => { stretchOn = v; });
   watch(lineup, v => { lineOn = v; });
 
@@ -400,6 +461,7 @@
     if (!html.classList.contains('nav-open')) {
       if (dy > 6 && sy > 260) nav.classList.add('is-hidden');
       else if (dy < -6 || sy < 120) nav.classList.remove('is-hidden');
+      html.classList.toggle('nav-gone', nav.classList.contains('is-hidden'));
     }
 
     if (!reduce) {
@@ -433,13 +495,6 @@
           p.ty = off * -p.k;
           p.el.style.translate = `0 ${p.ty.toFixed(1)}px`;
         }
-      }
-
-      // feature photo drifts inside its frame
-      if (frameOn) {
-        const r = frame.getBoundingClientRect();
-        const prog = clamp((r.top + r.height / 2 - vh / 2) / vh, -1, 1);
-        frameImg.style.transform = `translate3d(0,${(prog * -7).toFixed(2)}%,0)`;
       }
 
       // accordion rows

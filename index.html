@@ -105,8 +105,6 @@
     <span class="line" aria-hidden="true"><span>Chicken</span></span>
   </h1>
 
-  <p class="hero__scribble marker" aria-hidden="true">the <s>best</s> <b>loudest</b> crunch in&nbsp;Cincy&nbsp;<i>★★</i></p>
-
   <div class="hero__visual">
     <div class="plate" data-plate>
       <svg class="plate__ring" viewBox="0 0 400 400" aria-hidden="true">
@@ -127,7 +125,7 @@
   </div>
 
   <div class="hero__copy">
-    <p class="hero__lede">Fried till it shatters. Oven-grilled if you know what's good. Sauced to order at two Cincinnati spots.</p>
+    <p class="hero__lede">Come try our delicious Korean style fried chicken! We guarantee it's some of the best you'd ever had! Enjoy with a glass of cold refreshing beer and other Korean spirits.</p>
     <div class="hero__cta">
       <button class="btn btn--ink btn--lg" type="button" data-order>Order now<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       <a class="btn btn--paper btn--lg" href="#locations"><svg class="i i--pin" aria-hidden="true"><use href="#i-pin"/></svg>Find your spot</a>
@@ -152,49 +150,40 @@
 <!-- ============ FEATURE: GARLIC SPICY TIKKUDAK ============ -->
 <section class="feature" id="tikkudak">
   <div class="feature__head">
-    <p class="eyebrow mono" data-reveal><span>(01)</span> The headliner</p>
+    <p class="eyebrow mono" data-reveal><span>(01)</span> Tikkudak series · Fried and oven-grilled</p>
     <h2 class="feature__title" data-reveal="lines">
       <span class="line"><span>Garlic Spicy</span></span>
-      <span class="line"><span class="t-orange">Tikkudak</span></span>
+      <span class="line"><span>Tikkudak</span></span>
     </h2>
     <p class="feature__kr kr" data-reveal style="--d:.2s">갈릭 스파이시 티꾸닭</p>
   </div>
 
   <div class="feature__grid">
-    <figure class="feature__photo">
-      <div class="feature__shot">
-        <div class="feature__frame" data-reveal="clip">
-          <img data-par-img src="assets/img/macro-800.webp" srcset="assets/img/macro-800.webp 800w, assets/img/macro-1400.webp 1400w" sizes="(min-width: 900px) 44vw, 100vw" width="1400" height="1750" loading="lazy" decoding="async" alt="Close-up of a garlic spicy tikkudak wing lifted from the pile, sauce dripping">
-        </div>
-        <div class="badge badge--spin feature__badge" aria-hidden="true">
-          <svg class="badge__burst"><use href="#i-burst"/></svg>
-          <span class="badge__txt">New here?<b>Start<br>here</b></span>
-        </div>
-      </div>
-      <figcaption class="mono"><span>Fig. 01</span><span>Garlic Spicy Tikkudak — wings</span></figcaption>
+    <figure class="feature__photo" data-reveal>
+      <img data-par="0.05" src="assets/img/tikkudak-800.webp" srcset="assets/img/tikkudak-800.webp 800w, assets/img/tikkudak-1400.webp 1400w" sizes="(min-width: 900px) 46vw, 100vw" width="1400" height="1121" loading="lazy" decoding="async" alt="Garlic spicy tikkudak wings on a white plate, glazed and topped with basil">
     </figure>
 
     <div class="feature__body">
-      <p class="feature__lede" data-reveal>Tikkudak means it gets cooked twice. Fried first for the crunch, then oven-grilled until the edges catch, then buried in our garlic spicy sauce. Sweet, sticky, and it bites back.</p>
+      <p class="feature__lede" data-reveal>Tikkudak is fried first, then oven-grilled, then tossed in our garlic spicy sauce. Sweet, a little spicy, and full of garlic.</p>
 
       <ol class="steps">
         <li class="step" data-step>
           <span class="step__n mono">01</span>
           <h3 class="step__t">Fried</h3>
           <span class="step__kr kr">튀기고</span>
-          <p>Crisp all the way through. This is the part you hear.</p>
+          <p>Crispy all the way through.</p>
         </li>
         <li class="step" data-step>
           <span class="step__n mono">02</span>
           <h3 class="step__t">Oven-grilled</h3>
           <span class="step__kr kr">굽고</span>
-          <p>Back into the heat until the edges char and the fat renders.</p>
+          <p>Finished in the oven for a lightly charred edge.</p>
         </li>
         <li class="step" data-step>
           <span class="step__n mono">03</span>
           <h3 class="step__t">Sauced</h3>
           <span class="step__kr kr">바르고</span>
-          <p>Garlic spicy sauce. Sweet up front, heat right behind it.</p>
+          <p>Tossed in our sweet and spicy garlic sauce.</p>
         </li>
       </ol>
 
@@ -303,18 +292,29 @@
 <!-- ============ MENU ============ -->
 <section class="menu" id="menu">
   <header class="menu__head">
-    <p class="eyebrow mono" data-reveal><span>(03)</span> The whole menu</p>
-    <h2 class="h-xl" data-reveal="lines"><span class="line"><span>Everything</span></span><span class="line"><span>we <span class="t-orange">fry.</span></span></span></h2>
+    <p class="eyebrow mono" data-reveal><span>(03)</span> Eat + drink</p>
+    <h2 class="h-xl" data-reveal="lines"><span class="line"><span>The <span class="t-orange">Menu</span></span></span></h2>
     <p class="menu__kr kr" aria-hidden="true">메뉴</p>
+    <p class="menu__intro" data-reveal>Every chicken comes as wings, tenders, a half or a whole. Pick a section.</p>
   </header>
 
-  <div class="tabs" role="tablist" aria-label="Menu sections"><span class="tabs__pill" aria-hidden="true"></span></div>
+  <div class="tabs-sentinel" aria-hidden="true"></div>
+  <div class="tabs-wrap">
+    <div class="tabs" role="tablist" aria-label="Menu sections"><span class="tabs__pill" aria-hidden="true"></span></div>
+  </div>
   <div class="menu__panels" id="menuPanels">
     <noscript><p>See the full menu and order at <a href="https://order.spoton.com/BL-E646-2196-5BE8">Liberty Township</a> or <a href="https://order.spoton.com/BL-CF99-C063-18DA">Hyde Park</a>.</p></noscript>
   </div>
 
   <div class="menu__foot">
-    <button class="btn btn--ink btn--lg" type="button" data-order>Order online<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <div class="menu__actions">
+      <button class="btn btn--ink btn--lg" type="button" data-order>Order online<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="btn btn--line btn--lg" type="button" data-print-menu>View the printed menu</button>
+    </div>
+    <div class="legend">
+      <p class="legend__t mono">Food allergy key</p>
+      <span class="alg"><span class="alg__i alg__i--sesame">Sesame</span><span class="alg__i alg__i--egg">Egg</span><span class="alg__i alg__i--dairy">Dairy</span><span class="alg__i alg__i--coconut">Coconut</span><span class="alg__i alg__i--peanut">Peanut</span></span>
+    </div>
     <p class="fine">Prices are from our in-store menu and can change; the ordering page always has the current ones. Food prepared here may contain milk, eggs, wheat, gluten, soybeans, tree nuts, peanuts and shellfish. 18% gratuity added for parties of 6+.</p>
   </div>
 </section>
@@ -326,8 +326,8 @@
     <svg class="jamo jamo--l2" data-par="-0.15" viewBox="0 0 100 100"><path d="M14 8V86H92" fill="none" stroke="currentColor" stroke-width="24"/></svg>
   </div>
   <header class="locs__head">
-    <p class="eyebrow mono" data-reveal><span>(04)</span> Find your spot</p>
-    <h2 class="h-xl" data-reveal="lines"><span class="line"><span>Two spots.</span></span><span class="line"><span class="t-orange">One crunch.</span></span></h2>
+    <p class="eyebrow mono" data-reveal><span>(04)</span> Locations</p>
+    <h2 class="h-xl" data-reveal="lines"><span class="line"><span>Come</span></span><span class="line"><span class="t-orange">find us!</span></span></h2>
     <button class="btn btn--paper locs__near" type="button" data-nearest><svg class="i" aria-hidden="true"><use href="#i-near"/></svg>Which one's closer?</button>
   </header>
 
@@ -479,6 +479,21 @@
         </div>
       </div>
     </div>
+  </div>
+</dialog>
+
+<!-- printed menu viewer -->
+<dialog class="pmenu" id="printMenu" aria-label="Printed menu">
+  <div class="pmenu__bar">
+    <span class="mono">Printed menu · 5 pages</span>
+    <button class="sheet__close" type="button" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="pmenu__pages">
+    <img src="assets/menu/page-1.webp" width="1243" height="2048" loading="lazy" decoding="async" alt="Printed menu page 1: Originals and Specials">
+    <img src="assets/menu/page-2.webp" width="1243" height="2048" loading="lazy" decoding="async" alt="Printed menu page 2: Snow Onion series and Tikkudak series">
+    <img src="assets/menu/page-3.webp" width="1236" height="2048" loading="lazy" decoding="async" alt="Printed menu page 3: Sandwich, salad and lunch special">
+    <img src="assets/menu/page-4.webp" width="1236" height="2048" loading="lazy" decoding="async" alt="Printed menu page 4: Side menus">
+    <img src="assets/menu/page-5.webp" width="1236" height="2048" loading="lazy" decoding="async" alt="Printed menu page 5: Drinks, dessert and more">
   </div>
 </dialog>
 
