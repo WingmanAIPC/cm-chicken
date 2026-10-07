@@ -195,13 +195,13 @@ ol, ul { list-style: none; }
    ========================================================== */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
-  background: var(--orange); color: var(--ink);
+  background: var(--white); color: var(--ink);
   min-height: 100svh; padding: calc(var(--nav-h) + 30px) var(--pad) 0;
   display: flex; flex-direction: column;
 }
 .hero::after { /* halftone wash */
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(circle, rgba(21, 17, 14, .13) 1.5px, transparent 2px) 0 0 / 11px 11px;
+  background: radial-gradient(circle, rgba(21, 17, 14, .1) 1.5px, transparent 2px) 0 0 / 11px 11px;
   -webkit-mask-image: radial-gradient(120% 70% at 100% 100%, #000, transparent 70%); mask-image: radial-gradient(120% 70% at 100% 100%, #000, transparent 70%);
 }
 .hero__meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; font-size: .62rem; }
@@ -226,7 +226,7 @@ ol, ul { list-style: none; }
 .hero__spots { display: flex; gap: 18px; margin-top: 14px; font-size: .64rem; }
 .hero__spots li { display: flex; align-items: center; gap: .6em; }
 .dot { width: .65em; height: .65em; border-radius: 50%; background: var(--ink); opacity: .4; }
-.dot.is-open { background: #0c7a3b; opacity: 1; box-shadow: 0 0 0 3px rgba(255, 255, 255, .45); }
+.dot.is-open { background: #18a155; opacity: 1; box-shadow: 0 0 0 3px rgba(24, 161, 85, .2); }
 .dot.is-closed { background: var(--ink); opacity: 1; }
 .js .hero__copy > * { opacity: 0; translate: 0 22px; }
 .js.is-loaded .hero__copy > * { opacity: 1; translate: 0 0; transition: opacity .7s var(--ease), translate .9s var(--expo); transition-delay: calc(.75s + var(--n, 0) * .09s); }
@@ -242,7 +242,7 @@ ol, ul { list-style: none; }
 .plate { position: absolute; inset: 0; }
 .plate::before { /* soft ground shadow, static so the spin stays cheap */
   content: ''; position: absolute; inset: 8% 2% -6%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(21, 17, 14, .5), rgba(21, 17, 14, .28) 55%, transparent 78%);
+  background: radial-gradient(closest-side, rgba(21, 17, 14, .34), rgba(21, 17, 14, .16) 55%, transparent 78%);
 }
 .js .plate { scale: .55; opacity: 0; }
 .js.is-loaded .plate { scale: 1; opacity: 1; transition: scale 1.5s var(--expo) .3s, opacity .5s .3s; }
@@ -263,7 +263,7 @@ ol, ul { list-style: none; }
 .js .wing { opacity: 0; scale: .4; }
 .js.is-loaded .wing { opacity: 1; scale: 1; transition: opacity .4s 1s, scale .9s var(--expo) 1s; }
 
-.hero__tag { position: absolute; z-index: 4; left: 54%; top: -7%; display: none; align-items: flex-end; gap: 4px; color: var(--paper); font-size: clamp(.78rem, 3.3vw, 1.25rem); rotate: 4deg; text-shadow: 2px 2px 0 var(--ink); white-space: nowrap; }
+.hero__tag { position: absolute; z-index: 4; left: 54%; top: -7%; display: none; align-items: flex-end; gap: 4px; color: var(--red); font-size: clamp(.78rem, 3.3vw, 1.25rem); rotate: 4deg; white-space: nowrap; }
 .hero__tag svg { width: 2.6em; height: 2.3em; color: var(--ink); translate: 0 70%; flex: none; order: -1; scale: -1 1; }
 .js .hero__tag { opacity: 0; }
 .js.is-loaded .hero__tag { opacity: 1; transition: opacity .5s 1.5s; }
@@ -271,11 +271,11 @@ ol, ul { list-style: none; }
 /* jamo decor */
 .jamo { position: absolute; pointer-events: none; }
 .hero__decor { position: absolute; inset: 0; z-index: -1; }
-.jamo--a { width: 46vw; right: -14vw; top: 13%; color: var(--orange-deep); }
-.jamo--b { width: 26vw; left: -9vw; top: 58%; color: var(--orange-deep); rotate: 8deg; }
-.jamo--c { width: 22vw; left: 54%; top: 46%; color: var(--ink); rotate: -12deg; display: none; }
-.jamo--d { width: 30vw; left: 58%; top: 70%; color: var(--orange-deep); rotate: 20deg; display: none; }
-.jamo--e { width: 12vw; left: 40%; top: 9%; color: var(--orange-deep); rotate: 14deg; display: none; }
+.jamo--a { width: 46vw; right: -14vw; top: 13%; color: var(--paper); }
+.jamo--b { width: 26vw; left: -9vw; top: 58%; color: var(--paper); rotate: 8deg; }
+.jamo--c { width: 22vw; left: 54%; top: 46%; color: var(--orange); rotate: -12deg; display: none; }
+.jamo--d { width: 30vw; left: 58%; top: 70%; color: var(--orange); rotate: 20deg; display: none; }
+.jamo--e { width: 12vw; left: 40%; top: 9%; color: var(--ink); rotate: 14deg; display: none; }
 
 @media (min-width: 900px) {
   .tape--ink { transform: translateY(-50%) rotate(-3.2deg); }
@@ -300,10 +300,10 @@ ol, ul { list-style: none; }
   .hero__tag svg { translate: 0 -55%; scale: 1 -1; order: 0; }
   .jamo--a { width: 30vw; right: 30vw; top: 8%; }
   .jamo--b { width: 13vw; left: 34vw; top: 62%; }
-  .jamo--c, .jamo--d, .jamo--e { display: block; }
+  .jamo--c, .jamo--d { display: block; } /* the small square stays off: it sat under the handwritten note */
   .jamo--c { width: 9vw; left: 44vw; top: 20%; }
-  .jamo--d { width: 12vw; left: auto; right: -3vw; top: 4%; color: var(--ink); }
-  .jamo--e { width: 5vw; left: 39vw; top: 84%; color: var(--ink); }
+  .jamo--d { width: 12vw; left: auto; right: -3vw; top: 4%; }
+  .jamo--e { width: 5vw; left: 39vw; top: 84%; }
 }
 
 @media (min-width: 1200px) { .hero__tag { display: flex; } } /* needs the room between the buttons and the plate */
